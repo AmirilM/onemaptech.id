@@ -84,10 +84,9 @@ def refresh_views(log: TeeLog) -> None:
     key = (
         os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
         or os.getenv("SUPABASE_SECRET_KEY", "").strip()
-        or os.getenv("SUPABASE_ANON_KEY", "").strip()
     )
     if not url or not key:
-        log.line("  Lewati refresh: SUPABASE_URL / key kosong.")
+        log.line("  Lewati refresh: SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY (atau SUPABASE_SECRET_KEY) wajib diisi; anon key tidak boleh dipakai untuk RPC maintenance.")
         return
     try:
         start = time.time()
